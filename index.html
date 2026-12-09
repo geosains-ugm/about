@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komunitas Geoscience UGM | Kebumian, Lingkungan &amp; Keberlanjutan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Geologia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologia:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geologia', 'sans-serif'],
+                        display: ['Geologia', 'sans-serif'],
+                    },
+                    colors: {
+                        geo: {
+                            navy: '#0A4386',
+                            deep: '#062B56',
+                            blue: '#1875C5',
+                            sky: '#EBF3FA',
+                            amber: '#E0B200',
+                            gold: '#F7C600',
+                            emerald: '#52BD59',
+                            teal: '#379E3E',
+                            indigo: '#4338ca',
+                            koneng: '#b45309'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Geologia', sans-serif;
+        }
+
+        .contour-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20c22 0 40 18 40 40s-18 40-40 40M100 0c0 33-27 60-60 60S-20 33-20 0' fill='none' stroke='%231875C5' stroke-width='0.8' stroke-opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0A4386;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-geo-blue selection:text-white overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-lg border-b border-slate-200/90 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-4 h-20">
+                <!-- Logo Utama GEOSAINS -->
+                <a href="#beranda" class="flex items-center gap-3 shrink-0 group">
+                    <img src="./Komunitas Geoscience UGM _ Kebumian, Lingkungan &amp; Keberlanjutan_files/76467ec3-6049-4068-a44d-b4322eafc86c" alt="Logo Geosains UGM" onerror="this.style.display='none'; document.getElementById('fallback-logo').classList.remove('hidden');" class="h-8 sm:h-9 xl:h-10 w-auto object-contain">
+                    
+                    <div id="fallback-logo" class="hidden flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-geo-navy text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
+                            G
+                        </div>
+                        <div class="leading-tight">
+                            <span class="font-display font-extrabold text-geo-navy text-sm tracking-tight block">GEOSAINS</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">UGM</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center lg:gap-5 xl:gap-7 lg:text-xs xl:text-sm font-semibold text-slate-700">
+                    <a href="#tentang" class="whitespace-nowrap hover:text-geo-navy transition-colors py-2">Tentang</a>
+                    <a href="#struktur" class="whitespace-nowrap hover:text-geo-navy transition-colors py-2">Struktur Komunitas</a>
+                    <a href="#galeri" class="whitespace-nowrap hover:text-geo-navy transition-colors py-2">Galeri dan Dokumentasi</a>
+                    <a href="geosains-ugm.github.io/Profile" class="whitespace-nowrap shrink-0 px-4 xl:px-5 py-2.5 rounded-xl bg-geo-navy hover:bg-geo-blue text-white font-bold shadow-md shadow-geo-navy/15 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2">
+                        <span>Gabung Sekarang</span>
+                        <span class="w-2 h-2 rounded-full bg-geo-gold shrink-0"></span>
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-geo-navy hover:bg-geo-sky transition-colors shrink-0">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-geo-sky hover:text-geo-navy transition-colors">
+                Tentang
+            </a>
+            <a href="#struktur" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-geo-sky hover:text-geo-navy transition-colors">
+                Struktur Komunitas
+            </a>
+            <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-geo-sky hover:text-geo-navy transition-colors">
+                Galeri dan Dokumentasi
+            </a>
+            <div class="pt-2">
+                <a href="geosains-ugm.github.io/Profile" class="mobile-link w-full px-5 py-3 rounded-xl bg-geo-navy hover:bg-geo-blue text-white text-sm font-bold shadow-md shadow-geo-navy/15 transition-all flex items-center justify-center gap-2">
+                    <span>Gabung Sekarang</span>
+                    <span class="w-2 h-2 rounded-full bg-geo-gold"></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO & IDENTITAS KOMUNITAS -->
+    <!-- ===================================================================== -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-slate-50 text-slate-800 overflow-hidden border-b border-slate-200/80">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80" alt="Latar Belakang Komunitas Geosains UGM" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/60 backdrop-blur-[2px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-12 space-y-6">
+                    <div>
+                        <h1 class="sr-only">Komunitas Geosains UGM</h1>
+                        <img src="./Komunitas Geoscience UGM _ Kebumian, Lingkungan &amp; Keberlanjutan_files/ccb35512-2467-4286-b27e-c37064d00fad" alt="Komunitas Geosains UGM" onerror="this.style.display='none'; document.getElementById('hero-title-fallback').classList.remove('hidden');" class="h-14 sm:h-20 lg:h-24 w-auto object-contain drop-shadow-sm">
+                        <div id="hero-title-fallback" class="hidden font-display font-extrabold text-3xl sm:text-5xl text-geo-navy tracking-tight">
+                            Komunitas Geosains UGM
+                        </div>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-3xl">
+                        Komunitas kompetisi di bawah naungan Direktorat Kemahasiswaan Universitas Gadjah Mada yang mewadahi dan mengawal perlombaan pada bidang 
+                        <strong class="text-geo-navy">kebumian</strong>, 
+                        <strong class="text-geo-teal">lingkungan</strong>, dan 
+                        <strong class="text-geo-gold">keberlanjutan</strong> bagi mahasiswa lintas disiplin di Universitas Gadjah Mada.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="geosains-ugm.github.io/Profile" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-geo-navy hover:bg-geo-blue text-white font-display font-bold text-base shadow-lg shadow-geo-navy/20 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-user-plus text-geo-gold"></i>
+                            <span>Gabung Sekarang</span>
+                        </a>
+                        <a href="#tentang" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white/90 hover:bg-geo-sky border-2 border-geo-navy/15 text-geo-navy font-display font-bold text-base shadow-sm transition-all">
+                            <i class="fa-solid fa-compass text-geo-amber"></i>
+                            <span>Tentang &amp; Fokus Lomba</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TENTANG (CAKUPAN TEMA KOMPETISI & FOKUS PERLOMBAAN) -->
+    <!-- ===================================================================== -->
+    <section id="tentang" class="py-20 lg:py-28 contour-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            
+            <!-- BAGIAN A: CAKUPAN TEMA KOMPETISI & KEANGGOTAAN MULTIDISIPLIN -->
+            <div>
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-14 reveal">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-geo-sky text-geo-navy text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-layer-group text-geo-blue"></i> Tentang Komunitas
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-geo-navy">
+                        Geosains dan Cakupannya
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Tantangan ilmu kebumian serta isu-isu lingkungan dan keberlanjutan menuntut perspektif lintas keilmuan. Kami mengundang mahasiswa dari empat kluster rumpun keilmuan di Universitas Gadjah Mada untuk berkolaborasi dalam satu wadah Komunitas Geosains UGM.
+                    </p>
+                </div>
+
+                <!-- Grid 4 Kluster -->
+                <div class="grid lg:grid-cols-2 gap-8 items-stretch reveal">
+                    
+                    <!-- Kluster 01: Kebumian, Lingkungan, dan Geospasial -->
+                    <div class="bg-gradient-to-br from-white via-white to-sky-50/80 rounded-3xl p-6 sm:p-8 border border-sky-200/80 shadow-xl shadow-sky-900/5 flex flex-col">
+                        <div class="pb-5 border-b border-sky-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-geo-blue flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid fa-earth-asia"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-geo-blue">Kluster</span>
+                                    <h3 class="font-display font-bold text-xl sm:text-2xl text-geo-blue mt-0.5">
+                                        Kebumian, Lingkungan, dan Geospasial
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                Meliputi disiplin kebumian, informasi geospasial, konservasi ekosistem darat-perairan, hingga tata kelola sumber daya yang setara dengan program studi:
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Teknik Geologi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Geofisika</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Geografi Lingkungan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Kartografi dan Penginderaan Jauh</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Teknik Geodesi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Sistem Informasi Geografis</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Teknologi Survei dan Pemetaan Dasar</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Teknik Infrastruktur Lingkungan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Teknik Sumber Daya Air</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Kehutanan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Pengelolaan Hutan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Ilmu Tanah</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200/80 text-xs font-medium text-geo-navy hover:border-geo-blue hover:bg-sky-50 transition-colors">Manajemen Sumberdaya Akuatik</span>
+                        </div>
+                    </div>
+
+                    <!-- Kluster 02: Energi Bumi, Rekayasa, dan Inovasi -->
+                    <div class="bg-gradient-to-br from-white via-white to-indigo-50/80 rounded-3xl p-6 sm:p-8 border border-indigo-200/80 shadow-xl shadow-indigo-900/5 flex flex-col">
+                        <div class="pb-5 border-b border-indigo-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Kluster</span>
+                                    <h3 class="font-display font-bold text-xl sm:text-2xl text-geo-indigo mt-0.5">
+                                        Energi Bumi, Rekayasa, dan Inovasi
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                Meliputi disiplin pemanfaatan energi terbarukan, rekayasa sipil-geoteknik, pemodelan sains, hingga instrumentasi &amp; komputasi spasial yang setara dengan program studi:
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Sipil</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Arsitektur</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Pengelolaan dan Pemeliharaan Infrastruktur Sipil</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknologi Rekayasa Pelaksanaan Bangunan Sipil</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Fisika</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Kimia</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Fisika</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Kimia</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Nuklir</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Matematika</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Statistika</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Ilmu Aktuaria</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Ilmu Komputer</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknologi Informasi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Elektro</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Elektronika dan Instrumentasi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Mesin</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknik Industri</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknologi Rekayasa Elektro</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknologi Rekayasa Instrumentasi dan Kontrol</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200/80 text-xs font-medium text-geo-navy hover:border-indigo-500 hover:bg-indigo-50 transition-colors">Teknologi Rekayasa Mesin</span>
+                        </div>
+                    </div>
+
+                    <!-- Kluster 03: Agroekologi, Pangan, dan Hayati -->
+                    <div class="bg-gradient-to-br from-white via-white to-emerald-50/80 rounded-3xl p-6 sm:p-8 border border-emerald-200/80 shadow-xl shadow-emerald-900/5 flex flex-col">
+                        <div class="pb-5 border-b border-emerald-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-geo-teal flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-geo-teal">Kluster</span>
+                                    <h3 class="font-display font-bold text-xl sm:text-2xl text-geo-teal mt-0.5">
+                                        Agroekologi, Pangan, dan Hayati
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                Meliputi disiplin ketahanan pangan berkelanjutan, kelautan-perikanan, hingga keanekaragaman hayati yang setara dengan program studi:
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Akuakultur</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Teknologi Hasil Perikanan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Agronomi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Proteksi Tanaman</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Mikrobiologi Pertanian</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Teknik Pertanian</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Teknologi Industri Pertanian</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Teknologi Pangan dan Hasil Pertanian</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Ilmu dan Industri Peternakan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Biologi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Pengembangan Produk Agroindustri</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Kedokteran Hewan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Teknologi Veteriner</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium text-geo-navy hover:border-geo-teal hover:bg-emerald-50 transition-colors">Gizi</span>
+                        </div>
+                    </div>
+
+                    <!-- Kluster 04: Pembangunan dan Ekonomi Berkelanjutan -->
+                    <div class="bg-gradient-to-br from-white via-white to-amber-50/80 rounded-3xl p-6 sm:p-8 border border-amber-200/80 shadow-xl shadow-amber-900/5 flex flex-col">
+                        <div class="pb-5 border-b border-amber-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid fa-people-group"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Kluster</span>
+                                    <h3 class="font-display font-bold text-xl sm:text-2xl text-geo-koneng mt-0.5">
+                                        Pembangunan dan Ekonomi Berkelanjutan
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                                Meliputi disiplin perencanaan wilayah berkelanjutan, ekonomi sumber daya, hukum lingkungan, tata kelola publik, hingga ketahanan sosial-budaya yang setara dengan program studi:
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Pembangunan Wilayah</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Perencanaan Wilayah dan Kota</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Pembangunan Sosial dan Kesejahteraan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Pariwisata</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Ekonomi Pertanian dan Agribisnis</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Penyuluhan dan Komunikasi Pertanian</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Pembangunan Ekonomi Kewilayahan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Manajemen dan Penilaian Properti</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Ilmu Ekonomi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Manajemen</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Hukum</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Manajemen dan Kebijakan Publik</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Politik dan Pemerintahan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Ilmu Hubungan Internasional</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Sosiologi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Antropologi Budaya</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Ilmu Komunikasi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Arkeologi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs font-medium text-geo-navy hover:border-amber-500 hover:bg-amber-50 transition-colors">Sejarah</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BAGIAN B: FOKUS PERLOMBAAN & REKAM JEJAK -->
+            <div id="kompetisi" class="rounded-[2rem] bg-geo-navy text-white p-8 sm:p-12 lg:p-14 shadow-2xl relative overflow-hidden reveal">
+                <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#52BD59 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+                <div class="relative z-10">
+                    <div class="mb-10">
+                        <div class="space-y-3 max-w-2xl">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-geo-gold text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-trophy"></i> Arah &amp; Rekam Jejak
+                            </span>
+                            <h3 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl">
+                                Fokus Perlombaan
+                            </h3>
+                            <p class="text-blue-100 text-sm sm:text-base">
+                                Berpartisipasi dan menjembatani mahasiswa UGM dalam berbagai kategori kompetisi skala regional, nasional, hingga internasional.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-10">
+                        <!-- Kategori & Skala Kompetisi -->
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-200 block mb-3.5">
+                                Kategori Kompetisi yang Diikuti:
+                            </span>
+
+                            <div class="flex flex-wrap gap-3">
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-b-2 border-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-amber-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Case Study
+                                </span>
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-b-2 border-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-brain text-amber-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Smart Competition
+                                </span>
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-b-2 border-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-palette text-amber-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Poster Competition
+                                </span>
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-b-2 border-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-map text-amber-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Mapping
+                                </span>
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-b-2 border-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-laptop-code text-amber-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Aplikasi
+                                </span>
+                                <span class="inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-b-2 border-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    + Kategori Lainnya
+                                </span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3 mt-3.5">
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-l-4 border-sky-500 border-b-2 border-b-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-l-geo-navy hover:border-b-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-location-dot text-sky-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Skala Regional
+                                </span>
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-l-4 border-amber-500 border-b-2 border-b-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-l-geo-navy hover:border-b-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-flag text-amber-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Skala Nasional
+                                </span>
+                                <span class="group inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-b from-white to-slate-50 text-geo-navy text-xs font-bold border-l-4 border-emerald-500 border-b-2 border-b-slate-300 shadow-md hover:from-geo-gold hover:to-geo-gold hover:border-l-geo-navy hover:border-b-amber-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-default">
+                                    <i class="fa-solid fa-globe text-emerald-600 group-hover:text-geo-navy mr-2 transition-colors"></i>Skala Internasional
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Daftar Jembatan Kompetisi Kebumian -->
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-200 block mb-3.5">
+                                Rekam Jejak Kompetisi:
+                            </span>
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="group relative p-5 rounded-2xl bg-gradient-to-br from-white via-white to-slate-100 text-geo-navy border-l-4 border-geo-gold shadow-lg hover:from-geo-gold hover:via-geo-gold hover:to-amber-400 hover:border-l-white hover:-translate-y-1 hover:shadow-2xl transition-all duration-200">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <div class="font-display font-bold text-sm leading-snug">Peta Bumi Unsoed</div>
+                                            <div class="text-[11px] text-slate-600 group-hover:text-geo-navy/90 mt-1.5 transition-colors">Kompetisi Pemetaan &amp; Geospasial Nasional</div>
+                                        </div>
+                                        <span class="w-8 h-8 rounded-lg bg-geo-navy/5 group-hover:bg-geo-navy/15 flex items-center justify-center shrink-0 transition-colors">
+                                            <i class="fa-solid fa-trophy text-xs text-amber-600 group-hover:text-geo-navy"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="group relative p-5 rounded-2xl bg-gradient-to-br from-white via-white to-slate-100 text-geo-navy border-l-4 border-geo-gold shadow-lg hover:from-geo-gold hover:via-geo-gold hover:to-amber-400 hover:border-l-white hover:-translate-y-1 hover:shadow-2xl transition-all duration-200">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <div class="font-display font-bold text-sm leading-snug">Energy Seminar &amp; Competition AAPG</div>
+                                            <div class="text-[11px] text-slate-600 group-hover:text-geo-navy/90 mt-1.5 transition-colors">Geosains Energi &amp; Eksplorasi Kebumian</div>
+                                        </div>
+                                        <span class="w-8 h-8 rounded-lg bg-geo-navy/5 group-hover:bg-geo-navy/15 flex items-center justify-center shrink-0 transition-colors">
+                                            <i class="fa-solid fa-trophy text-xs text-amber-600 group-hover:text-geo-navy"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="group relative p-5 rounded-2xl bg-gradient-to-br from-white via-white to-slate-100 text-geo-navy border-l-4 border-geo-gold shadow-lg hover:from-geo-gold hover:via-geo-gold hover:to-amber-400 hover:border-l-white hover:-translate-y-1 hover:shadow-2xl transition-all duration-200">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <div class="font-display font-bold text-sm leading-snug">Geoscience Gigantic Competition UI</div>
+                                            <div class="text-[11px] text-slate-600 group-hover:text-geo-navy/90 mt-1.5 transition-colors">Kompetisi Kebumian Terpadu Universitas Indonesia</div>
+                                        </div>
+                                        <span class="w-8 h-8 rounded-lg bg-geo-navy/5 group-hover:bg-geo-navy/15 flex items-center justify-center shrink-0 transition-colors">
+                                            <i class="fa-solid fa-trophy text-xs text-amber-600 group-hover:text-geo-navy"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="group relative p-5 rounded-2xl bg-gradient-to-br from-white via-white to-slate-100 text-geo-navy border-l-4 border-geo-gold shadow-lg hover:from-geo-gold hover:via-geo-gold hover:to-amber-400 hover:border-l-white hover:-translate-y-1 hover:shadow-2xl transition-all duration-200">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <div class="font-display font-bold text-sm leading-snug">Geology Case Study</div>
+                                            <div class="text-[11px] text-slate-600 group-hover:text-geo-navy/90 mt-1.5 transition-colors">Analisis Studi Kasus Geologi Terapan</div>
+                                        </div>
+                                        <span class="w-8 h-8 rounded-lg bg-geo-navy/5 group-hover:bg-geo-navy/15 flex items-center justify-center shrink-0 transition-colors">
+                                            <i class="fa-solid fa-trophy text-xs text-amber-600 group-hover:text-geo-navy"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="group relative p-5 rounded-2xl bg-gradient-to-br from-white via-white to-slate-100 text-geo-navy border-l-4 border-geo-gold shadow-lg hover:from-geo-gold hover:via-geo-gold hover:to-amber-400 hover:border-l-white hover:-translate-y-1 hover:shadow-2xl transition-all duration-200">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <div class="font-display font-bold text-sm leading-snug">Geology Total Action</div>
+                                            <div class="text-[11px] text-slate-600 group-hover:text-geo-navy/90 mt-1.5 transition-colors">Kompetisi Akademik &amp; Ketangkasan Geologi</div>
+                                        </div>
+                                        <span class="w-8 h-8 rounded-lg bg-geo-navy/5 group-hover:bg-geo-navy/15 flex items-center justify-center shrink-0 transition-colors">
+                                            <i class="fa-solid fa-trophy text-xs text-amber-600 group-hover:text-geo-navy"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="group relative p-5 rounded-2xl bg-gradient-to-br from-white via-white to-slate-100 text-geo-navy border-l-4 border-geo-gold shadow-lg hover:from-geo-gold hover:via-geo-gold hover:to-amber-400 hover:border-l-white hover:-translate-y-1 hover:shadow-2xl transition-all duration-200">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <div class="font-display font-bold text-sm leading-snug">GISCOM – MAPCOM &amp; Lainnya</div>
+                                            <div class="text-[11px] text-slate-600 group-hover:text-geo-navy/90 mt-1.5 transition-colors">Kompetisi SIG, Kartografi &amp; Ajang Kebumian</div>
+                                        </div>
+                                        <span class="w-8 h-8 rounded-lg bg-geo-navy/5 group-hover:bg-geo-navy/15 flex items-center justify-center shrink-0 transition-colors">
+                                            <i class="fa-solid fa-trophy text-xs text-amber-600 group-hover:text-geo-navy"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. TRANSFORMASI & STRUKTUR KEPENGURUSAN (3 DIVISI UTAMA) -->
+    <!-- ===================================================================== -->
+    <section id="struktur" class="py-20 lg:py-28 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center mb-14 reveal">
+                <div class="lg:col-span-7 space-y-4">
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-geo-navy">
+                        Struktur Kepengurusan
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Dirancang secara ramping dan terintegrasi untuk memastikan koordinasi organisasi berjalan lincah, efektif, serta berfokus penuh pada akselerasi prestasi delegasi di berbagai kompetisi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Kartu Divisi Utama -->
+            <div class="grid lg:grid-cols-3 gap-8 reveal">
+                <!-- Divisi 1: Pengurus Harian -->
+                <div class="rounded-3xl bg-slate-50 border-2 border-slate-200/90 hover:border-geo-gold p-8 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 group-hover:bg-geo-gold group-hover:text-geo-navy flex items-center justify-center text-2xl transition-colors">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-geo-navy mb-3">Pengurus Harian</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Meliputi <strong>Ketua, Sekretaris, dan Bendahara</strong> yang bertanggung jawab mengoordinasikan arah strategis komunitas, tata kelola organisasi lintas fakultas, serta administrasi kesekretariatan dan keuangan.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200">
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-geo-navy">Ketua</span>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-geo-navy">Sekretaris</span>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-geo-navy">Bendahara</span>
+                    </div>
+                </div>
+
+                <!-- Divisi 2: Divisi Akademik dan Perlombaan -->
+                <div class="rounded-3xl bg-slate-50 border-2 border-slate-200/90 hover:border-geo-emerald p-8 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-geo-teal group-hover:bg-geo-emerald group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-geo-navy mb-3">Divisi Akademik dan Perlombaan</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Mengawal pembinaan keilmuan, riset, <em>mentoring</em> delegasi lomba <strong>kebumian</strong> maupun <strong>isu lingkungan &amp; keberlanjutan</strong>, serta memfasilitasi inkubasi dan pembentukan tim multidisiplin.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200">
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-geo-navy">Mentoring Delegasi</span>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-geo-navy">Inkubasi Tim Multidisiplin</span>
+                    </div>
+                </div>
+
+                <!-- Divisi 3: Divisi Media dan Komunikasi -->
+                <div class="rounded-3xl bg-slate-50 border-2 border-slate-200/90 hover:border-geo-blue p-8 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-geo-sky text-geo-blue group-hover:bg-geo-blue group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-geo-navy mb-3">Divisi Media dan Komunikasi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Mengelola publikasi digital, <em>branding</em> komunitas, dokumentasi prestasi delegasi, jejaring kemitraan eksternal (penyelenggara lomba, dosen, alumni), serta kurasi informasi kompetisi terbaru.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200">
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-geo-navy">Branding &amp; Publikasi</span>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-geo-navy">Kemitraan &amp; Info Lomba</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. GALERI KEGIATAN & PRESTASI -->
+    <!-- ===================================================================== -->
+    <section id="galeri" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                <div class="space-y-3">
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-geo-navy">
+                        Dokumentasi Kegiatan &amp; Delegasi Lomba
+                    </h2>
+                    <p class="text-slate-600 max-w-2xl text-sm sm:text-base">
+                        Arsip visual perjalanan Komunitas Geoscience UGM dalam perlombaan kebumian, proyek lingkungan &amp; sustainability, serta mentoring delegasi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Filter Kategori Galeri -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8 reveal">
+                <div id="gallery-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="Semua" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-geo-navy text-white transition-all cursor-pointer">
+                        Semua
+                    </button>
+                    <button data-filter="Kompetisi" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-geo-blue transition-all cursor-pointer">
+                        Kompetisi
+                    </button>
+                    <button data-filter="Publikasi &amp; Seminar Ilmiah" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-geo-emerald transition-all cursor-pointer">
+                        Publikasi &amp; Seminar Ilmiah
+                    </button>
+                </div>
+                <div class="text-xs text-slate-500 font-semibold">
+                    Menampilkan <span id="gallery-count" class="text-geo-navy font-bold">8</span> dokumentasi
+                </div>
+            </div>
+
+            <!-- Grid Galeri -->
+            <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 reveal"></div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. FOOTER INFORMATIF -->
+    <!-- ===================================================================== -->
+    <footer class="bg-white contour-bg text-slate-600 pt-16 pb-10 border-t border-slate-200/90 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200/80">
+                
+                <!-- Kolom 1: Logo & Deskripsi Komunitas -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="#beranda" class="inline-flex items-center gap-3 group">
+                        <img src="./Komunitas Geoscience UGM _ Kebumian, Lingkungan &amp; Keberlanjutan_files/76467ec3-6049-4068-a44d-b4322eafc86c" alt="Logo Geosains UGM" onerror="this.style.display='none'; document.getElementById('footer-fallback-logo').classList.remove('hidden');" class="h-9 sm:h-10 w-auto object-contain">
+                        
+                        <div id="footer-fallback-logo" class="hidden flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-geo-navy text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
+                                G
+                            </div>
+                            <div class="leading-tight">
+                                <span class="font-display font-extrabold text-geo-navy text-sm tracking-tight block">GEOSAINS</span>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">UGM</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-md">
+                        Komunitas kompetisi di bawah naungan <strong class="text-geo-navy font-semibold">Direktorat Kemahasiswaan Universitas Gadjah Mada</strong> yang mewadahi dan mengawal perlombaan bidang 
+                        <span class="text-geo-navy font-semibold">kebumian</span>, 
+                        <span class="text-geo-teal font-semibold">lingkungan</span>, dan 
+                        <span class="text-geo-koneng font-semibold">keberlanjutan</span> lintas disiplin.
+                    </p>
+
+                    <!-- Media Sosial -->
+                    <div class="flex items-center gap-2.5 pt-1">
+                        <a href="#beranda" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-geo-sky hover:bg-geo-navy text-geo-navy hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm">
+                            <i class="fa-brands fa-instagram text-base"></i>
+                        </a>
+                        <a href="#beranda" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-geo-sky hover:bg-geo-blue text-geo-navy hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm">
+                            <i class="fa-brands fa-linkedin-in text-base"></i>
+                        </a>
+                        <a href="mailto:geoscience.komunitas@mail.ugm.ac.id" aria-label="Email" class="w-10 h-10 rounded-xl bg-geo-sky hover:bg-geo-emerald text-geo-navy hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm">
+                            <i class="fa-solid fa-envelope text-base"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Navigasi Utama -->
+                <div class="lg:col-span-3 space-y-3.5">
+                    <h4 class="font-display font-bold text-geo-navy text-xs uppercase tracking-wider">Navigasi Halaman</h4>
+                    <ul class="space-y-2.5 text-sm font-medium">
+                        <li>
+                            <a href="#beranda" class="hover:text-geo-blue transition-colors inline-flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-geo-blue/40"></span>Beranda
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tentang" class="hover:text-geo-blue transition-colors inline-flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-geo-blue/40"></span>Tentang &amp; Fokus Lomba
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#struktur" class="hover:text-geo-blue transition-colors inline-flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-geo-blue/40"></span>Struktur Komunitas
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#galeri" class="hover:text-geo-blue transition-colors inline-flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-geo-blue/40"></span>Galeri dan Dokumentasi
+                            </a>
+                        </li>
+                        <li class="pt-1">
+                            <a href="geosains-ugm.github.io/Profile" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-geo-navy hover:bg-geo-blue text-white text-xs font-bold shadow-sm transition-all">
+                                <span>Gabung Sekarang</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-geo-gold"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Sekretariat & Jejaring -->
+                <div class="lg:col-span-4 space-y-3.5">
+                    <h4 class="font-display font-bold text-geo-navy text-xs uppercase tracking-wider">Sekretariat &amp; Jejaring</h4>
+                    <ul class="space-y-3.5 text-sm text-slate-600">
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-xs"></i>
+                            </div>
+                            <span class="leading-snug">Universitas Gadjah Mada, Bulaksumur, Depok, Sleman, D.I. Yogyakarta 55281</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/80 text-geo-teal flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope text-xs"></i>
+                            </div>
+                            <a href="mailto:geoscience.komunitas@mail.ugm.ac.id" class="hover:text-geo-navy font-medium transition-colors">
+                                geoscience.komunitas@mail.ugm.ac.id
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 <strong class="text-geo-navy font-semibold">Komunitas Geosains Universitas Gadjah Mada</strong>. Seluruh Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-2 font-semibold">
+                    <span class="text-geo-navy">Kebumian</span>
+                    <span class="text-slate-300">•</span>
+                    <span class="text-geo-teal">Lingkungan</span>
+                    <span class="text-slate-300">•</span>
+                    <span class="text-geo-koneng">Keberlanjutan</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LIGHTBOX PREVIEW GALERI -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-geo-deep/85 backdrop-blur-md p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative">
+            <button id="close-lightbox-btn" aria-label="Tutup Pratinjau" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-geo-navy/90 hover:bg-rose-600 text-white flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="bg-geo-deep flex items-center justify-center max-h-[62vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="Detail Galeri" class="w-full h-full object-contain max-h-[62vh]">
+            </div>
+            <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span id="lightbox-category" class="px-3 py-1 rounded-lg bg-geo-sky text-geo-navy text-xs font-bold"></span>
+                    <span id="lightbox-date" class="px-3 py-1 rounded-lg bg-emerald-100 text-geo-teal text-xs font-bold"></span>
+                </div>
+                <h3 id="lightbox-title" class="font-display font-bold text-xl sm:text-2xl text-geo-navy"></h3>
+                <p id="lightbox-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: MENU MOBILE, SCROLL REVEAL, GALERI & LIGHTBOX -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. MENU MOBILE & SCROLL REVEAL ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // --- 2. DATA & RENDER GALERI ---
+            const galleryItems = [
+                {
+                    id: 'gal-102',
+                    title: 'Juara 1 Smart Competition OGG ITB 2026',
+                    category: 'Kompetisi',
+                    date: '2026-09-11',
+                    description: 'Tim OTW Komunitas Geosains UGM (Hizkil Achmad D, Naura Aliya T, dan Maria Gabrielin C) meraih Juara 1 dalam Pre-Event Olimpiade Geografi dan Geosains (OGG) ITB 2026 melalui analisis dampak penurunan muka tanah (land subsidence) perkotaan pesisir terhadap intrusi air laut dan kapasitas penyimpanan karbon sedimen mangrove fringe.',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=Juara+1+OGG+ITB+2026'
+                },
+                {
+                    id: 'gal-103',
+                    title: 'Juara 1 International Occupational Safety and Health (IOSH) Summit 2026',
+                    category: 'Kompetisi',
+                    date: '2026-10-01',
+                    description: 'Delegasi Komunitas Geosains UGM berhasil meraih predikat Juara 1 pada ajang bergengsi International Occupational Safety and Health (IOSH) Summit 2026 melalui inovasi integrasi aspek geospasial dan mitigasi risiko keselamatan kerja.',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=Juara+1+IOSH+Summit+2026'
+                },
+                {
+                    id: 'gal-104',
+                    title: '2nd Place Diponegoro Science Competition 2024',
+                    category: 'Kompetisi',
+                    date: '2024-10-01',
+                    description: 'Tim kolaborasi Fakultas Geografi UGM (Menliman Joyfal G, Astri Sholikhah, dan Mujadid Azka Fikri) meraih Juara 2 dalam ajang Grand Final Diponegoro Science Competition 2024.',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=2nd+Place+DSC+2024'
+                },
+                {
+                    id: 'gal-105',
+                    title: '2nd Place Winner Geo-Development Competition ITB',
+                    category: 'Kompetisi',
+                    date: '2024-09-01',
+                    description: 'Tim multidisiplin Teknik Geologi dan PWK UGM (M Amin Fahmi, Deril Shalom P, dan Zuhud Ahnaf Fauzi) menyabet gelar 2nd Place Winner pada Geo-Development Competition di Institut Teknologi Bandung.',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=2nd+Place+Geo-Development+ITB'
+                },
+                {
+                    id: 'gal-106',
+                    title: '1st Runner Up Social & Technology Innovation Challenge 2024',
+                    category: 'Kompetisi',
+                    date: '2024-08-15',
+                    description: 'Tim gabungan Kartografi Penginderaan Jauh, TPPIS, dan TRIK UGM (Menliman Joyfal G, Shofy Azzahra, dan Daniel Imanuel M) meraih 1st Runner Up dalam Social & Technology Innovation for Community Challenge 2024 yang diselenggarakan oleh PT Kilang Pertamina Internasional Refinery.',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=1st+Runner+Up+Pertamina+2024'
+                },
+                {
+                    id: 'gal-107',
+                    title: '3rd Place LKTIN Mercator Login 2024',
+                    category: 'Kompetisi',
+                    date: '2024-07-20',
+                    description: 'Delegasi Kartografi dan Penginderaan Jauh UGM (Menliman Joyfal G, Izzan M Nuha, dan Fauzi Salam) berhasil meraih Juara 3 dalam Lomba Karya Tulis Ilmiah Nasional (LKTIN) Mercator Login 2024.',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=3rd+Place+Mercator+Login+2024'
+                },
+                {
+                    id: 'gal-108',
+                    title: 'Selected Paper Seminar Nasional Geomatika VII 2024 (BIG)',
+                    category: 'Publikasi & Seminar Ilmiah',
+                    date: '2024-05-07',
+                    description: 'Tim riset Komunitas Geosains UGM (Menliman Joyfal G, Amirul Fahmi A, Deril Shalom P, Astri Sholikhah, dan Mujaddid Fikri G) terpilih memublikasikan makalah ilmiah dalam Prosiding Seminar Nasional Geomatika VII 2024 oleh Badan Informasi Geospasial (BIG).',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=Selected+Paper+SNG+VII+BIG+2024'
+                },
+                {
+                    id: 'gal-109',
+                    title: 'Winner Geothermal Case Study Competition OGIP 2024',
+                    category: 'Kompetisi',
+                    date: '2024-06-15',
+                    description: 'Kolaborasi mahasiswa Teknik Mesin dan Teknik Geologi UGM (Dafa Wijanarko, Naufal Athiyya H, Deril Shalom P, dan M Amin Fahmi) meraih predikat Champion pada Geothermal Case Study Competition OGIP 2024.',
+                    image: 'https://placehold.co/800x520/0A4386/F7C600?text=Winner+Geothermal+OGIP+2024'
+                }
+            ];
+
+            let activeGalleryFilter = 'Semua';
+            const galleryGrid = document.getElementById('gallery-grid');
+            const galleryCount = document.getElementById('gallery-count');
+
+            function formatTanggal(dateStr) {
+                if (!dateStr) return '2026';
+                try {
+                    const d = new Date(dateStr);
+                    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                } catch {
+                    return dateStr;
+                }
+            }
+
+            function renderGallery() {
+                const filtered = activeGalleryFilter === 'Semua'
+                    ? galleryItems
+                    : galleryItems.filter(i => i.category === activeGalleryFilter);
+
+                galleryCount.textContent = filtered.length;
+                galleryGrid.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    galleryGrid.innerHTML = `
+                        <div class="col-span-full text-center py-14 bg-white rounded-3xl border border-dashed border-slate-300">
+                            <i class="fa-regular fa-images text-4xl text-slate-300 mb-3"></i>
+                            <p class="font-display font-bold text-slate-600">Belum ada foto pada kategori ini.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filtered.forEach(item => {
+                    const isPub = item.category === 'Publikasi & Seminar Ilmiah';
+                    const badgeColor = isPub ? 'bg-geo-emerald text-white' : 'bg-geo-navy text-white';
+
+                    const card = document.createElement('article');
+                    card.className = 'group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col';
+                    card.innerHTML = `
+                        <div class="relative h-56 overflow-hidden bg-geo-navy">
+                            <img src="${item.image}" alt="${item.title}"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x520/0A4386/F7C600?text=Geoscience+UGM';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer open-lightbox-trigger" data-id="${item.id}">
+                            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pr-12">
+                                <span class="px-3 py-1 rounded-xl ${badgeColor} text-[11px] font-bold shadow-sm">
+                                    ${item.category}
+                                </span>
+                            </div>
+                            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                                <button data-id="${item.id}" title="Pratinjau Penuh" class="open-lightbox-trigger w-8 h-8 rounded-xl bg-white/95 hover:bg-geo-gold text-geo-navy flex items-center justify-center text-xs shadow-md transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="text-[11px] font-semibold text-slate-400 mb-1.5">
+                                    <i class="fa-regular fa-calendar mr-1 text-geo-emerald"></i>${formatTanggal(item.date)}
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-geo-navy group-hover:text-geo-blue transition-colors line-clamp-2">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed line-clamp-3">
+                                    ${item.description}
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="text-slate-400 font-medium">Geoscience UGM</span>
+                                <button data-id="${item.id}" class="open-lightbox-trigger font-bold text-geo-navy hover:text-geo-blue transition-colors cursor-pointer">
+                                    Perbesar Foto →
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    galleryGrid.appendChild(card);
+                });
+
+                document.querySelectorAll('.open-lightbox-trigger').forEach(btn => {
+                    btn.addEventListener('click', (e) => openLightbox(e.currentTarget.getAttribute('data-id')));
+                });
+            }
+
+            // Filter Kategori Galeri
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-geo-navy', 'text-white');
+                        b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-geo-navy', 'text-white');
+                    activeGalleryFilter = btn.getAttribute('data-filter');
+                    renderGallery();
+                });
+            });
+
+            // Lightbox Pratinjau Ukuran Penuh
+            const lightboxModal = document.getElementById('lightbox-modal');
+            function openLightbox(id) {
+                const item = galleryItems.find(i => i.id === id);
+                if (!item) return;
+                document.getElementById('lightbox-img').src = item.image;
+                document.getElementById('lightbox-category').textContent = item.category;
+                document.getElementById('lightbox-date').textContent = formatTanggal(item.date);
+                document.getElementById('lightbox-title').textContent = item.title;
+                document.getElementById('lightbox-desc').textContent = item.description;
+                lightboxModal.classList.remove('hidden');
+                lightboxModal.classList.add('flex');
+            }
+
+            document.getElementById('close-lightbox-btn')?.addEventListener('click', () => {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+            });
+
+            lightboxModal?.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) {
+                    lightboxModal.classList.add('hidden');
+                    lightboxModal.classList.remove('flex');
+                }
+            });
+
+            // Inisialisasi Galeri
+            renderGallery();
+        });
+    </script>
+</body>
+</html>
